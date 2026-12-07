@@ -1,0 +1,6 @@
+.view-link {
+  color: #2563eb;
+  font-weight: bold;
+  text-decoration: none;
+}
+.view-link:hover { text-decoration: underline; }

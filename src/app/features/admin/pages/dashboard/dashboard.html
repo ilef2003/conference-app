@@ -5,11 +5,23 @@
   <p><strong>{{ conferences().length }}</strong> conférences au catalogue ·
      <strong>{{ bookings().length }}</strong> réservations en cours</p>
 
-  <ul>
+<table>
+  <thead>
+    <tr><th>Titre</th><th>Remplissage</th><th></th></tr>
+  </thead>
+  <tbody>
     @for (c of conferences(); track c.id) {
-      <li>
-        {{ c.title }} — {{ c.nbParticipants }}/{{ c.maxParticipants }} participants
-      </li>
+      <tr>
+        <td>{{ c.title }}</td>
+        <td>{{ c.nbParticipants }}/{{ c.maxParticipants }}</td>
+        <td>
+          <!-- Accès direct à la conférence par son identifiant -->
+          <a class="view-link" [routerLink]="['/conferences', 'details', c.id]">
+            Voir la fiche
+          </a>
+        </td>
+      </tr>
     }
-  </ul>
+  </tbody>
+</table>
 </section>

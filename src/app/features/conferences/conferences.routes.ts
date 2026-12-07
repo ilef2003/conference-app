@@ -15,6 +15,15 @@ export const CONFERENCE_ROUTES: Routes = [
     title: 'Conférences',
   },
   {
+    // Écran de confirmation après inscription (navigation programmée)
+    path: 'confirmation/:id',
+    loadComponent: () =>
+      import('./conference-confirmation/conference-confirmation').then(
+        (m) => m.ConferenceConfirmation
+      ),
+    title: 'Inscription confirmée',
+  },
+  {
     // Écran de détail : lazy au second niveau (loadComponent)
     path: 'details/:id',
     loadComponent: () =>

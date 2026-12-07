@@ -1,0 +1,43 @@
+<section class="card card-teal">
+  @if (conference(); as c) {
+    @if (isBooked()) {
+      <h2>✅ Inscription confirmée</h2>
+      <p class="subtitle">
+        Votre place est réservée pour la conférence suivante :
+      </p>
+
+      <div class="conf-summary">
+        <h3>{{ c.title }}</h3>
+        <p><strong>Date :</strong> {{ c.date | date: 'dd/MM/yyyy' }}</p>
+        <p><strong>Lieu :</strong> {{ c.place }}</p>
+      </div>
+
+      <p class="source">
+        Provenance de la navigation : <strong>{{ source() }}</strong>
+      </p>
+
+      <div class="actions">
+        <a routerLink="/conferences" class="btn btn-blue">← Retour à la liste</a>
+        <a routerLink="/users" class="btn btn-blue">Mon programme</a>
+        <button class="btn btn-red" (click)="cancelAndGoBack()">
+          Annuler ma réservation
+        </button>
+      </div>
+    } @else {
+      <h2>⚠️ Aucune réservation active</h2>
+      <p class="subtitle">
+        Aucune inscription active pour « {{ c.title }} ».
+      </p>
+      <div class="actions">
+        <a routerLink="/conferences" class="btn btn-blue">
+          ← Revenir à la liste
+        </a>
+      </div>
+    }
+  } @else {
+    <h2>Conférence introuvable</h2>
+    <div class="actions">
+      <button class="btn btn-blue" (click)="goHome()">Retour à l'accueil</button>
+    </div>
+  }
+</section>

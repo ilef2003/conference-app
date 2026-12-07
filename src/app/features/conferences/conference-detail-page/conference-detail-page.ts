@@ -44,10 +44,21 @@ export class ConferenceDetailPage {
     return c ? c.maxParticipants - c.nbParticipants : 0;
   });
 
+  /**
+   * Inscription + navigation programmatique :
+   * la redirection vers la confirmation est déclenchée
+   * par le résultat du traitement métier, sans clic utilisateur.
+   */
   register(): void {
     const c = this.conference();
-    if (c) {
-      this.bookingService.register(c);
+    if (!c) return;
+
+    const success = this.bookingService.register(c);
+    if (success) {
+      // Navigation dynamique avec query param de provenance
+      this.router.navigate(['/conferences', 'confirmation', c.id], {
+        queryParams: { source: 'details' },
+      });
     }
   }
 

@@ -43,10 +43,16 @@ export class ConferenceList {
   }
 
   /**
-   * Inscrit l'utilisateur à une conférence (logique dans BookingService)
+   * Inscrit l'utilisateur à une conférence puis redirige
+   * automatiquement vers la page de confirmation.
    */
   register(conference: Conference): void {
-    this.bookingService.register(conference);
+    const success = this.bookingService.register(conference);
+    if (success) {
+      this.router.navigate(['/conferences', 'confirmation', conference.id], {
+        queryParams: { source: 'list' },
+      });
+    }
   }
 
   isBooked(conference: Conference): boolean {
