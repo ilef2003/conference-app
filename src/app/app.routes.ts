@@ -41,13 +41,32 @@ export const routes: Routes = [
     title: 'Notifications',
   },
   {
+    // Page unique : inscription (création de compte) → loadComponent
+    path: 'register',
+    loadComponent: () =>
+      import('./pages/register/register').then((m) => m.Register),
+    title: 'Inscription',
+  },
+  {
+    // Page unique : contact → loadComponent
+    path: 'contact',
+    loadComponent: () =>
+      import('./pages/contact/contact').then((m) => m.Contact),
+    title: 'Contact',
+  },
+  {
     // Fonctionnalité d'administration (rarement utilisée) → loadChildren
     path: 'admin',
     loadChildren: () =>
       import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
   {
+    // URL inexistante → page 404 dédiée
     path: '**',
-    redirectTo: '',
+    loadComponent: () =>
+      import('./pages/page-not-found/page-not-found').then(
+        (m) => m.PageNotFound
+      ),
+    title: 'Page introuvable',
   },
 ];

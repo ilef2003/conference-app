@@ -28,6 +28,8 @@ export class Navbar {
     { label: 'Mon espace', link: '/users' },
     { label: 'Amis', link: '/users/friends' },
     { label: 'Notifications', link: '/notifications' },
+    { label: 'Inscription', link: '/register' },
+    { label: 'Contact', link: '/contact' },
     { label: 'Admin', link: '/admin', adminOnly: true },
   ];
 }

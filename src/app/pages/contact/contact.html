@@ -1,0 +1,32 @@
+<section class="card card-teal">
+  <h2>Contact</h2>
+  <p class="subtitle">Une question ? Écrivez-nous.</p>
+
+  @if (sent()) {
+    <p class="success">✓ Votre message a bien été envoyé. Nous vous répondrons rapidement.</p>
+  } @else {
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p><strong>Email :</strong> contact@conference-app.tn</p>
+        <p><strong>Téléphone :</strong> +216 71 000 000</p>
+        <p><strong>Adresse :</strong> Campus Technologie, Tunis</p>
+      </div>
+
+      <form class="contact-form" (ngSubmit)="send()">
+        <label>
+          Nom
+          <input type="text" name="name" [(ngModel)]="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" [(ngModel)]="email" required />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="4" [(ngModel)]="message" required></textarea>
+        </label>
+        <button type="submit" class="btn-send">Envoyer</button>
+      </form>
+    </div>
+  }
+</section>
