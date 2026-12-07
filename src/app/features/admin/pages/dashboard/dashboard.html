@@ -1,0 +1,15 @@
+<section class="card">
+  <h2>Tableau de bord</h2>
+  <p class="subtitle">Vue d'ensemble de la plateforme.</p>
+
+  <p><strong>{{ conferences().length }}</strong> conférences au catalogue ·
+     <strong>{{ bookings().length }}</strong> réservations en cours</p>
+
+  <ul>
+    @for (c of conferences(); track c.id) {
+      <li>
+        {{ c.title }} — {{ c.nbParticipants }}/{{ c.maxParticipants }} participants
+      </li>
+    }
+  </ul>
+</section>

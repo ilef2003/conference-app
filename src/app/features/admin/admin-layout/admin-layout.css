@@ -1,0 +1,42 @@
+.admin {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.admin-sidebar {
+  min-width: 220px;
+  background: #1e3a6e;
+  border-radius: 12px;
+  padding: 16px;
+}
+.admin-sidebar h3 {
+  color: white;
+  margin: 0 0 12px;
+}
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.admin-sidebar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.admin-sidebar a:hover { background: rgba(255, 255, 255, 0.1); }
+.admin-sidebar a.active { background: #2563eb; color: white; }
+.admin-content { flex: 1; }
+.admin-badges {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pill {
+  background: #e8f0fb;
+  color: #1e3a6e;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 999px;
+}

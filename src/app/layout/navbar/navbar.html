@@ -1,0 +1,16 @@
+<nav class="navbar">
+  @for (item of links; track item.link) {
+    @if (!item.adminOnly || isAdmin) {
+      <a
+        [routerLink]="item.link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.link === '/' }"
+      >
+        {{ item.label }}
+        @if (item.link === '/conferences' && bookingsCount() > 0) {
+          <span class="badge">{{ bookingsCount() }}</span>
+        }
+      </a>
+    }
+  }
+</nav>

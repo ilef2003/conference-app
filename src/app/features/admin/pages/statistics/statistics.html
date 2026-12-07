@@ -1,0 +1,19 @@
+<section class="card">
+  <h2>Statistiques</h2>
+  <p class="subtitle">Taux de remplissage des conférences.</p>
+
+  @for (c of conferences(); track c.id) {
+    <div class="stat-row">
+      <span class="stat-name">{{ c.title }}</span>
+      <div class="bar">
+        <div
+          class="bar-fill"
+          [style.width.%]="(c.nbParticipants / c.maxParticipants) * 100"
+        ></div>
+      </div>
+      <span class="stat-value">{{ c.nbParticipants }}/{{ c.maxParticipants }}</span>
+    </div>
+  }
+
+  <p><strong>Taux de remplissage global :</strong> {{ fillRate() }}%</p>
+</section>

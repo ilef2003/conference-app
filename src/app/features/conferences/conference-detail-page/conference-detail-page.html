@@ -1,0 +1,26 @@
+<section class="card card-teal">
+  @if (conference(); as c) {
+    <h2>{{ c.title }}</h2>
+    <p class="subtitle">Détails de la conférence</p>
+
+    <p><strong>Description :</strong> {{ c.description }}</p>
+    <p><strong>Date :</strong> {{ c.date | date: 'dd/MM/yyyy' }}</p>
+    <p><strong>Lieu :</strong> {{ c.place }}</p>
+    <p><strong>Places restantes :</strong> {{ remaining() }}</p>
+
+    <div class="detail-actions">
+      @if (isBooked()) {
+        <button class="btn btn-green" disabled>✓ Déjà inscrit</button>
+      } @else if (isFull()) {
+        <button class="btn btn-red" [disabled]="true">Complet</button>
+      } @else {
+        <button class="btn btn-green" (click)="register()">S'inscrire</button>
+      }
+      <a routerLink="/conferences" class="btn btn-blue">← Retour à la liste</a>
+    </div>
+  } @else {
+    <h2>Conférence introuvable</h2>
+    <p class="subtitle">Aucune conférence ne correspond à cet identifiant.</p>
+    <a routerLink="/conferences" class="btn btn-blue">← Retour à la liste</a>
+  }
+</section>

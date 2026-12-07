@@ -16,13 +16,16 @@
 
       <article
         class="conf"
-        [class.selected]="c === selectedConference()"
-        (click)="select(c)"
+        [class.selected]="isBooked(c)"
+        (click)="goToDetails(c)"
       >
         <h3>{{ c.title | uppercase }}</h3>
         <p><strong>Date :</strong> {{ c.date | date: 'dd/MM/yyyy' }}</p>
         <p><strong>Lieu :</strong> {{ c.place }}</p>
         <p><strong>Places restantes :</strong> {{ remaining }}</p>
+        @if (isBooked(c)) {
+        <p class="booked">✓ Vous êtes inscrit</p>
+        }
 
         <button
           [ngClass]="{
@@ -30,7 +33,7 @@
             'btn-orange': remaining > 0 && remaining < 10,
             'btn-red': remaining === 0
           }"
-          [disabled]="remaining === 0"
+          [disabled]="remaining === 0 || isBooked(c)"
           (click)="register(c); $event.stopPropagation()"
         >
           S'inscrire
@@ -41,9 +44,3 @@
     }
   </div>
 </section>
-
-<!-- PROSIT 2 : composant imbriqué -->
-<app-conference-details
-  [conference]="selectedConference()"
-  (registered)="register($event)"
-></app-conference-details>

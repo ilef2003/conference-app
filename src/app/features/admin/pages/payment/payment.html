@@ -1,0 +1,26 @@
+<section class="card">
+  <h2>Paiement en ligne</h2>
+  <p class="subtitle">Encaisser les inscriptions aux conférences.</p>
+
+  <label>
+    Numéro de carte (16 chiffres)
+    <input
+      type="text"
+      maxlength="16"
+      [ngModel]="cardNumber()"
+      (ngModelChange)="cardNumber.set($event)"
+      placeholder="1234567812345678"
+    />
+  </label>
+
+  <label>
+    Montant (TND)
+    <input
+      type="number"
+      [ngModel]="amount()"
+      (ngModelChange)="amount.set($event)"
+    />
+  </label>
+
+  <button [disabled]="!canPay()" class="btn-pay">Payer {{ maskedCard() }}</button>
+</section>

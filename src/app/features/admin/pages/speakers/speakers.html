@@ -1,0 +1,25 @@
+<section class="card">
+  <h2>Gestion des intervenants</h2>
+  <p class="subtitle">Ajouter ou retirer les intervenants des conférences.</p>
+
+  <div class="form-row">
+    <input type="text" placeholder="Nom" [(ngModel)]="newName" />
+    <input type="text" placeholder="Sujet" [(ngModel)]="newTopic" />
+    <button class="btn-add" (click)="add()">Ajouter</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Nom</th><th>Sujet</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (s of speakers(); track s.id) {
+        <tr>
+          <td>{{ s.name }}</td>
+          <td>{{ s.topic }}</td>
+          <td><button class="btn-del" (click)="remove(s.id)">Supprimer</button></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

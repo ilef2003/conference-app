@@ -1,0 +1,23 @@
+<section class="card card-teal">
+  <h2>Bienvenue sur Conference App</h2>
+  <p class="subtitle">
+    Votre plateforme de conférences technologiques internationales.
+  </p>
+
+  <div class="home-stats">
+    <div class="stat">
+      <span class="stat-value">{{ upcomingConferencesCount() }}</span>
+      <span class="stat-label">Conférences à venir</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">{{ bookingsCount() }}</span>
+      <span class="stat-label">Réservations actives</span>
+    </div>
+  </div>
+
+  <div class="home-actions">
+    <a routerLink="/conferences" class="btn btn-green">Parcourir les conférences</a>
+    <a routerLink="/users" class="btn btn-blue">Mon espace personnel</a>
+    <a routerLink="/notifications" class="btn btn-blue">Notifications</a>
+  </div>
+</section>

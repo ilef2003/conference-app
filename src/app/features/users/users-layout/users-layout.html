@@ -1,0 +1,13 @@
+<section class="card card-teal">
+  <h2>Mon espace personnel</h2>
+  <nav class="tabs">
+    @for (tab of tabs; track tab.link) {
+      <a [routerLink]="tab.link" routerLinkActive="active">
+        {{ tab.label }}
+      </a>
+    }
+  </nav>
+
+  <!-- Écrans enfants : profil / amis -->
+  <router-outlet></router-outlet>
+</section>

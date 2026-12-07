@@ -1,0 +1,19 @@
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.stat-name { width: 200px; font-weight: 500; }
+.bar {
+  flex: 1;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: #2563eb;
+}
+.stat-value { font-size: 0.85rem; color: #64748b; }

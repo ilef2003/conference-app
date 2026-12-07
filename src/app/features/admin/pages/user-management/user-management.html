@@ -1,0 +1,40 @@
+<section class="card">
+  <h2>Gestion des utilisateurs</h2>
+  <p class="subtitle">Rechercher, filtrer et gérer les rôles.</p>
+
+  <input
+    class="search"
+    type="text"
+    placeholder="Rechercher un utilisateur..."
+    [(ngModel)]="search"
+  />
+
+  <div class="filters">
+    <button (click)="setFilter('all')" [class.active]="filter() === 'all'">Tous</button>
+    <button (click)="setFilter('admin')" [class.active]="filter() === 'admin'">Admins</button>
+    <button (click)="setFilter('user')" [class.active]="filter() === 'user'">Utilisateurs</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Nom</th><th>Email</th><th>Rôle</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (u of filtered(); track u.id) {
+        <tr>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <span class="role" [class.admin]="u.role === 'admin'">{{ u.role }}</span>
+          </td>
+          <td>
+            <button (click)="toggleRole(u.id)">Changer le rôle</button>
+            <button class="danger" (click)="remove(u.id)">Supprimer</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="4">Aucun utilisateur trouvé.</td></tr>
+      }
+    </tbody>
+  </table>
+</section>

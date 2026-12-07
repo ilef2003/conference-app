@@ -1,0 +1,41 @@
+.home-stats {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+.stat {
+  flex: 1;
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1e3a6e;
+}
+.stat-label {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.home-actions a {
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.btn-green {
+  background: #16a34a;
+  color: white;
+}
+.btn-blue {
+  background: #2563eb;
+  color: white;
+}

@@ -1,0 +1,21 @@
+<div class="admin">
+  <aside class="admin-sidebar">
+    <h3>Administration</h3>
+    <nav>
+      @for (item of menu; track item.link) {
+        <a [routerLink]="item.link" routerLinkActive="active">
+          {{ item.icon }} {{ item.label }}
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <div class="admin-content">
+    <div class="admin-badges">
+      <span class="pill">📚 {{ conferencesCount() }} conférences</span>
+      <span class="pill">🎟️ {{ bookingsCount() }} réservations</span>
+    </div>
+    <!-- Écrans admin enfants -->
+    <router-outlet></router-outlet>
+  </div>
+</div>

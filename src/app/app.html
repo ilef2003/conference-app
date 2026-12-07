@@ -1,9 +1,7 @@
 <app-header></app-header>
 <app-navbar></app-navbar>
 <main class="page">
-  <app-user-profile></app-user-profile>
-  <app-friends-list></app-friends-list>
-  <app-notifications></app-notifications>
-  <app-conference-list></app-conference-list>
+  <!-- Zone d'affichage des fonctionnalités lazy (loadComponent / loadChildren) -->
+  <router-outlet></router-outlet>
 </main>
 <app-footer></app-footer>

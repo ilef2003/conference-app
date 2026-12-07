@@ -1,15 +1,18 @@
 import { Component } from '@angular/core';
-import { Header } from './header/header';
-import { Navbar } from './navbar/navbar';
-import { UserProfile } from './user-profile/user-profile';
-import { FriendsList } from './friends-list/friends-list';
-import { Notifications } from './notifications/notifications';
-import { ConferenceList } from './conference-list/conference-list';
-import { Footer } from './footer/footer';
+import { RouterOutlet } from '@angular/router';
+import { Header } from './layout/header/header';
+import { Navbar } from './layout/navbar/navbar';
+import { Footer } from './layout/footer/footer';
 
+/**
+ * Shell de l'application (eager).
+ *
+ * Seuls le layout partagé (header, navbar, footer) et le router-outlet
+ * sont chargés au démarrage. Toutes les fonctionnalités sont lazy.
+ */
 @Component({
   selector: 'app-root',
-  imports: [Header, Navbar, UserProfile, FriendsList, Notifications, ConferenceList, Footer],
+  imports: [RouterOutlet, Header, Navbar, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
