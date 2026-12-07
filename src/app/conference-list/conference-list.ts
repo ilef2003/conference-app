@@ -1,9 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../models/conference';
 import { ConferenceDetails } from '../conference-details/conference-details';
+import { ConferenceService } from '../services/conference.service';
+import { BookingService } from '../services/booking.service';
 
+/**
+ * Composant refactorisé : responsable uniquement de l'affichage.
+ *
+ * Changements architecturaux :
+ * - Injection de dépendances via inject() (API moderne Angular)
+ * - Logique métier déléguée aux services
+ * - Utilisation de Signals pour la réactivité
+ * - Synchronisation automatique avec les autres composants
+ * - Testabilité améliorée (services mockables)
+ */
 @Component({
   selector: 'app-conference-list',
   imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, ConferenceDetails],
@@ -11,57 +23,51 @@ import { ConferenceDetails } from '../conference-details/conference-details';
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
+  // Injection des services via inject()
+  private conferenceService = inject(ConferenceService);
+  private bookingService = inject(BookingService);
+
+  // Exposition des signals pour le template
+  upcomingConferences = this.conferenceService.upcomingConferences;
+  selectedConference = this.conferenceService.selectedConference;
+
+  // Champ lié au input de recherche [(ngModel)]
   searchTerm = '';
-  selectedConference: Conference | null = null;
 
-  // attention : le mois commence à 0 (10 = novembre)
-  conferences: Conference[] = [
-    {
-      id: 1,
-      title: 'Angular 21 Conference',
-      description: 'Découverte des nouveautés d’Angular 21.',
-      date: new Date(2027, 10, 15),
-      place: 'Tunis',
-      maxParticipants: 50,
-      nbParticipants: 25,
-    },
-    {
-      id: 2,
-      title: 'Signals Workshop',
-      description: 'Atelier pratique sur les Signals Angular.',
-      date: new Date(2027, 10, 30),
-      place: 'Ariana',
-      maxParticipants: 30,
-      nbParticipants: 24,
-    },
-    {
-      id: 3,
-      title: 'Web Conference',
-      description: 'Conférence sur les technologies du web moderne.',
-      date: new Date(2027, 10, 20),
-      place: 'Sousse',
-      maxParticipants: 40,
-      nbParticipants: 40,
-    },
-  ];
-
-  // conférences à venir + filtrées par la recherche
-  get upcomingConferences(): Conference[] {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const term = this.searchTerm.trim().toLowerCase();
-    return this.conferences.filter(
-      (c) => c.date >= today && c.title.toLowerCase().includes(term)
-    );
+  /**
+   * Met à jour le terme de recherche dans le service
+   * (appelé par (ngModelChange))
+   */
+  onSearchChange(): void {
+    this.conferenceService.setSearchTerm(this.searchTerm);
   }
 
-  select(conference: Conference) {
-    this.selectedConference = conference;
+  /**
+   * Sélectionne une conférence pour afficher ses détails
+   */
+  select(conference: Conference): void {
+    this.conferenceService.selectConference(conference);
   }
 
-  register(conference: Conference) {
-    if (conference.nbParticipants < conference.maxParticipants) {
-      conference.nbParticipants++;
-    }
+  /**
+   * Inscrit l'utilisateur à une conférence.
+   * Délègue au BookingService qui gère toute la logique métier.
+   */
+  register(conference: Conference): void {
+    this.bookingService.register(conference);
+  }
+
+  /**
+   * Vérifie si l'utilisateur est déjà inscrit à une conférence
+   */
+  isBooked(conference: Conference): boolean {
+    return this.bookingService.isBooked(conference.id);
+  }
+
+  /**
+   * Vérifie si une conférence est complète
+   */
+  isFull(conference: Conference): boolean {
+    return this.bookingService.isFull(conference);
   }
 }

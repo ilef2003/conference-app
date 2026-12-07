@@ -7,15 +7,16 @@
     type="text"
     placeholder="Taper le titre de la conférence"
     [(ngModel)]="searchTerm"
+    (ngModelChange)="onSearchChange()"
   />
 
   <div class="grid">
-    @for (c of upcomingConferences; track c.id) {
+    @for (c of upcomingConferences(); track c.id) {
       @let remaining = c.maxParticipants - c.nbParticipants;
 
       <article
         class="conf"
-        [class.selected]="c === selectedConference"
+        [class.selected]="c === selectedConference()"
         (click)="select(c)"
       >
         <h3>{{ c.title | uppercase }}</h3>
@@ -43,6 +44,6 @@
 
 <!-- PROSIT 2 : composant imbriqué -->
 <app-conference-details
-  [conference]="selectedConference"
+  [conference]="selectedConference()"
   (registered)="register($event)"
 ></app-conference-details>
